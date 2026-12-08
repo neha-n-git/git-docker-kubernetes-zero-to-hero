@@ -1,4 +1,4 @@
-<img width="590" height="35" alt="image" src="https://github.com/user-attachments/assets/49a9d7af-9a74-41b8-ab6d-cd19cc83da4c" /><img width="755" height="124" alt="image" src="https://github.com/user-attachments/assets/becb3e52-bdad-437c-896a-2f3d003e7f12" /># DevOps Final Hands-On Assessment
+<img width="671" height="226" alt="image" src="https://github.com/user-attachments/assets/9730aac6-04f3-4ccb-a7ed-9bafca7dee8d" /># DevOps Final Hands-On Assessment
 **Course:** Git, Docker & Kubernetes: Zero to Hero  
 **Duration:** 60 Minutes | **Total Marks:** 100  
 
@@ -123,13 +123,28 @@ docker run -d --name exam-web -p 8081:80 nginx:alpine
 ### Q3. Build & Run a Custom Image (10 Marks)
 Create a directory `docker-exam` containing an `index.html` file with the text `Hello from DevOps Exam`.
 1. Write a `Dockerfile` using `nginx:alpine` as the base image that copies `index.html` into `/usr/share/nginx/html/index.html` and exposes port `80`. *(4 marks)*
+<img width="515" height="222" alt="image" src="https://github.com/user-attachments/assets/10b96688-61db-4c80-9572-a9e54ae26007" />
+
 2. Build the image with the tag `exam-site:v1`. *(3 marks)*
+<img width="676" height="155" alt="image" src="https://github.com/user-attachments/assets/c58cdea3-36b8-4863-916c-70ce1daca5fb" />
+
 3. Run a container named `my-site` from `exam-site:v1` on host port `8082` and verify `curl http://localhost:8082` returns your custom text. *(3 marks)*
+<img width="680" height="38" alt="image" src="https://github.com/user-attachments/assets/b6c14624-517e-4077-a30e-589b6632652b" />
+<img width="638" height="362" alt="image" src="https://github.com/user-attachments/assets/b5bf319f-a04d-4a25-b358-95131f6ee6f5" />
+
+
 
 ### Q4. Persistence & Container Networking (10 Marks)
 1. Create a custom bridge network named `exam-net` and a named volume named `exam-vol`. *(2 marks)*
+<img width="574" height="83" alt="image" src="https://github.com/user-attachments/assets/bc775d7e-be25-4bf6-8dbd-58a043cae02d" />
+
 2. Start a `redis:alpine` container named `exam-redis` attached to `exam-net`, mounting `exam-vol` to `/data`. *(4 marks)*
+<img width="673" height="192" alt="image" src="https://github.com/user-attachments/assets/b68925bb-b65e-4f69-b94a-50650f6ad4ba" />
+
+
 3. Run a temporary `alpine` container on `exam-net` and verify it can reach `exam-redis` by name (e.g., `ping -c 2 exam-redis`). *(4 marks)*
+<img width="671" height="226" alt="image" src="https://github.com/user-attachments/assets/3f008e2a-c0d3-4779-9660-f8c9d612611b" />
+
 
 ---
 
