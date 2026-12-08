@@ -120,7 +120,7 @@ docker run -d --name exam-web -p 8081:80 nginx:alpine
 <img width="590" height="35" alt="image" src="https://github.com/user-attachments/assets/58f4f4b0-50d7-4fbd-b4c1-795de8ca7961" />
 
 
-### Q3. Build & Run a Custom Image (10 Marks)
+### Q3. Build & Run a Custom Image ( Excercise)
 Create a directory `docker-exam` containing an `index.html` file with the text `Hello from DevOps Exam`.
 1. Write a `Dockerfile` using `nginx:alpine` as the base image that copies `index.html` into `/usr/share/nginx/html/index.html` and exposes port `80`. *(4 marks)*
 <img width="515" height="222" alt="image" src="https://github.com/user-attachments/assets/10b96688-61db-4c80-9572-a9e54ae26007" />
@@ -150,7 +150,7 @@ Create a directory `docker-exam` containing an `index.html` file with the text `
 
 ## Section D: Kubernetes Hands-On (50 Marks)
 
-### Q1. Namespaces & Pods (5 Marks)
+### Q1. Namespaces & Pods (10 Marks)
 1. Create a namespace named `exam-ns`. *(1 mark)*
 <img width="643" height="39" alt="image" src="https://github.com/user-attachments/assets/af206e0f-d4c3-4323-9167-424cc3e8b7d2" />
 
@@ -161,7 +161,7 @@ Create a directory `docker-exam` containing an `index.html` file with the text `
 <img width="651" height="55" alt="image" src="https://github.com/user-attachments/assets/c93df5e4-fdb1-4d2c-9c33-d55699e2bdd3" />
 
 
-### Q2. ConfigMaps & Environment Variables (5 Marks)
+### Q2. ConfigMaps & Environment Variables (10 Marks)
 1. Create a ConfigMap named `app-config` in `exam-ns` with the key-value pair `APP_MODE=exam`. *(2 marks)*
 <img width="677" height="42" alt="image" src="https://github.com/user-attachments/assets/50b2fab9-dcf4-4657-a37f-a602593da646" />
 
@@ -216,7 +216,7 @@ spec:
 2. Monitor the rollout status until complete and check the rollout history. *(3 marks)*
 3. Roll back `showdown-web` to the previous revision and confirm the image is back to `nginx:1.25-alpine`. *(4 marks)*
 
-### Q6. Troubleshooting: Break & Fix (10 Marks)
+### Q6. Troubleshooting: Break & Fix ( Excercise)
 Apply the broken manifest below in `exam-ns`, then diagnose and fix **both** issues:
 
 ```yaml
