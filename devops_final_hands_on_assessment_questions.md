@@ -1,4 +1,4 @@
-# DevOps Final Hands-On Assessment
+<img width="590" height="35" alt="image" src="https://github.com/user-attachments/assets/49a9d7af-9a74-41b8-ab6d-cd19cc83da4c" /><img width="755" height="124" alt="image" src="https://github.com/user-attachments/assets/becb3e52-bdad-437c-896a-2f3d003e7f12" /># DevOps Final Hands-On Assessment
 **Course:** Git, Docker & Kubernetes: Zero to Hero  
 **Duration:** 60 Minutes | **Total Marks:** 100  
 
@@ -58,29 +58,29 @@ git bisect
 
 *All 10 questions focus on `terraform init`, `terraform fmt`, `terraform plan`, `terraform apply`, and `terraform destroy` (1 mark each).*
 
-**1. You clone a Terraform repo and immediately run `terraform plan`, but it fails with a missing provider plugin error. Which command did you forget to run first?**
+1. You clone a Terraform repo and immediately run `terraform plan`, but it fails with a missing provider plugin error. Which command did you forget to run first?
 terraform init
 
-**2. You already initialized your project last week, but today you added a new `kubernetes` provider block to `main.tf`. Which command must you re-run before planning?**
+2. You already initialized your project last week, but today you added a new `kubernetes` provider block to `main.tf`. Which command must you re-run before planning?
 terraform init 
 
-**3. Your team's `.tf` files have inconsistent indentation. Which command automatically rewrites them into standard canonical formatting?**
+3. Your team's `.tf` files have inconsistent indentation. Which command automatically rewrites them into standard canonical formatting?
 terraform fmt
 
-**4. True or False: Running `terraform fmt` checks whether your resource arguments and cloud credentials are valid.**
-False.
+4. True or False: Running `terraform fmt` checks whether your resource arguments and cloud credentials are valid.
+False
 
-**5. You want to preview exactly which resources will be created, changed, or deleted without making any real changes. Which command do you run?**
+5. You want to preview exactly which resources will be created, changed, or deleted without making any real changes. Which command do you run?
 terraform plan
 
-**6. Why is `terraform plan -out=tfplan` followed by `terraform apply tfplan` preferred in production over running `terraform apply` directly?**
+6. Why is `terraform plan -out=tfplan` followed by `terraform apply tfplan` preferred in production over running `terraform apply` directly?
 It saves the reviewed execution plan into a file (tfplan). Applying that saved plan ensures Terraform executes the exact changes that were reviewed and approved, rather than generating a potentially different plan.
 
-**7. You run `terraform apply` successfully. Immediately afterward, without editing any `.tf` files, you run `terraform apply` a second time. What happens to your infrastructure?**
+7. You run `terraform apply` successfully. Immediately afterward, without editing any `.tf` files, you run `terraform apply` a second time. What happens to your infrastructure?
 No infrastructure changes are made.
 Terraform detects that the actual infrastructure already matches the desired configuration and reports that there are no changes to apply. This is called idempotency.
 
-**8. In a CI/CD pipeline, `terraform apply` and `terraform destroy` hang waiting for you to type `yes`. Which flag bypasses this interactive prompt?**
+8. In a CI/CD pipeline, `terraform apply` and `terraform destroy` hang waiting for you to type `yes`. Which flag bypasses this interactive prompt?
 auto-approve
 
 9. How does `terraform destroy` know which real-world resources belong to your project and should be deleted?
@@ -95,13 +95,30 @@ terraform plan -destroy
 
 ### Q1. Container Lifecycle & Logs (5 Marks)
 1. Run an `nginx:alpine` container in detached mode named `exam-web`, mapping host port `8081` to container port `80`. *(2 marks)*
+docker run -d --name exam-web -p 8081:80 nginx:alpine
+<img width="664" height="224" alt="image" src="https://github.com/user-attachments/assets/2a752d55-7d3f-4fa1-a792-4b4b46bdfc54" />
+<img width="755" height="124" alt="image" src="https://github.com/user-attachments/assets/5182943a-7033-4fde-a1b8-3591200c3b0b" />
+
 2. Verify the container is running and test it with `curl http://localhost:8081` (or your browser). *(1 mark)*
+<img width="680" height="312" alt="image" src="https://github.com/user-attachments/assets/9e07f852-3be3-4130-816c-558bbb04a918" />
+<img width="947" height="343" alt="image" src="https://github.com/user-attachments/assets/783528e1-fdfc-4c99-b4a1-ede95491ccfe" />
+
+
 3. Display the last 5 lines of logs from `exam-web`. *(2 marks)*
+<img width="679" height="166" alt="image" src="https://github.com/user-attachments/assets/d02b96b9-d4a8-4348-bd5d-10093ad61203" />
+
 
 ### Q2. Exec, Inspect & Cleanup (5 Marks)
 1. Run a command inside the running `exam-web` container to print its hostname. *(2 marks)*
+<img width="617" height="30" alt="image" src="https://github.com/user-attachments/assets/f01f79fb-468f-463d-b7bf-36ce3bbbfcd0" />
+
 2. Use `docker inspect` to find the container's IP address. *(1 mark)*
+<img width="666" height="286" alt="image" src="https://github.com/user-attachments/assets/e10b3aa8-5703-47c0-9d7c-835a7d63771b" />
+<img width="509" height="149" alt="image" src="https://github.com/user-attachments/assets/f72b0213-403a-4421-965c-009526615fdb" />
+
 3. Stop and remove `exam-web` cleanly. *(2 marks)*
+<img width="590" height="35" alt="image" src="https://github.com/user-attachments/assets/58f4f4b0-50d7-4fbd-b4c1-795de8ca7961" />
+
 
 ### Q3. Build & Run a Custom Image (10 Marks)
 Create a directory `docker-exam` containing an `index.html` file with the text `Hello from DevOps Exam`.
