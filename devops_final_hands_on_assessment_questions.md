@@ -1,4 +1,4 @@
-<img width="671" height="226" alt="image" src="https://github.com/user-attachments/assets/9730aac6-04f3-4ccb-a7ed-9bafca7dee8d" /># DevOps Final Hands-On Assessment
+# DevOps Final Hands-On Assessment
 **Course:** Git, Docker & Kubernetes: Zero to Hero  
 **Duration:** 60 Minutes | **Total Marks:** 100  
 
@@ -152,18 +152,59 @@ Create a directory `docker-exam` containing an `index.html` file with the text `
 
 ### Q1. Namespaces & Pods (5 Marks)
 1. Create a namespace named `exam-ns`. *(1 mark)*
+<img width="643" height="39" alt="image" src="https://github.com/user-attachments/assets/af206e0f-d4c3-4323-9167-424cc3e8b7d2" />
+
 2. Inside `exam-ns`, create a Pod named `web-pod` running `nginx:alpine` with the label `app=web`. *(2 marks)*
+<img width="670" height="40" alt="image" src="https://github.com/user-attachments/assets/0bc6ce54-0ba8-4e08-9358-b02028812f21" />
+
 3. Verify the Pod is `Running` and display its internal IP address using `-o wide`. *(2 marks)*
+<img width="651" height="55" alt="image" src="https://github.com/user-attachments/assets/c93df5e4-fdb1-4d2c-9c33-d55699e2bdd3" />
+
 
 ### Q2. ConfigMaps & Environment Variables (5 Marks)
 1. Create a ConfigMap named `app-config` in `exam-ns` with the key-value pair `APP_MODE=exam`. *(2 marks)*
+<img width="677" height="42" alt="image" src="https://github.com/user-attachments/assets/50b2fab9-dcf4-4657-a37f-a602593da646" />
+
 2. Create a Pod named `cfg-pod` using `busybox` (command: `sleep 3600`) that injects `APP_MODE` from `app-config` as an environment variable. *(2 marks)*
+
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: cfg-pod
+  namespace: exam-ns
+
+spec:
+  containers:
+    - name: busybox
+      image: busybox
+      command: ["sleep", "3600"]
+
+      env:
+        - name: APP_MODE
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: APP_MODE
+
+<img width="648" height="29" alt="image" src="https://github.com/user-attachments/assets/88c9b3fc-c954-4582-8791-0e51d77e31b5" />
+
 3. Run `kubectl exec` inside `cfg-pod` to print the value of `APP_MODE`. *(1 mark)*
+<img width="674" height="34" alt="image" src="https://github.com/user-attachments/assets/9d8042e7-ef07-4a0f-a422-775a7b2a9878" />
+
 
 ### Q3. Deployments, Self-Healing & Scaling (10 Marks)
 1. Create a Deployment named `showdown-web` in `exam-ns` using image `nginx:1.25-alpine` with `3` replicas. *(4 marks)*
+<img width="686" height="48" alt="image" src="https://github.com/user-attachments/assets/c9dfbd94-66cb-4220-bda0-9d265fb185fa" />
+<img width="616" height="95" alt="image" src="https://github.com/user-attachments/assets/44648637-cd7c-4b36-a160-2fbe821a6dda" />
+
 2. Delete one of the Pods manually and verify that Kubernetes automatically recreates a replacement Pod. *(3 marks)*
+<img width="680" height="43" alt="image" src="https://github.com/user-attachments/assets/d4398849-2f90-4224-af5d-8d2c6d14ff76" />
+<img width="613" height="111" alt="image" src="https://github.com/user-attachments/assets/49fd9734-7264-4eaa-9670-dd53c08fb15e" />
+
 3. Scale `showdown-web` up to `5` replicas and verify all 5 Pods are `Running`. *(3 marks)*
+<img width="677" height="180" alt="image" src="https://github.com/user-attachments/assets/d4444690-6136-401d-9f43-10c339909e5e" />
+
 
 ### Q4. Services & In-Cluster DNS (10 Marks)
 1. Expose the `showdown-web` Deployment with a ClusterIP Service named `showdown-svc` on port `80` targeting container port `80`. *(4 marks)*
