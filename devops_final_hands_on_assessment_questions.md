@@ -55,18 +55,39 @@ git bisect
 ---
 
 ## Section B: Terraform Core Workflow (10 Marks)
+
 *All 10 questions focus on `terraform init`, `terraform fmt`, `terraform plan`, `terraform apply`, and `terraform destroy` (1 mark each).*
 
-1. You clone a Terraform repo and immediately run `terraform plan`, but it fails with a missing provider plugin error. Which command did you forget to run first?
-2. You already initialized your project last week, but today you added a new `kubernetes` provider block to `main.tf`. Which command must you re-run before planning?
-3. Your team's `.tf` files have inconsistent indentation. Which command automatically rewrites them into standard canonical formatting?
-4. True or False: Running `terraform fmt` checks whether your resource arguments and cloud credentials are valid.
-5. You want to preview exactly which resources will be created, changed, or deleted **without** making any real changes. Which command do you run?
-6. Why is `terraform plan -out=tfplan` followed by `terraform apply tfplan` preferred in production over running `terraform apply` directly?
-7. You run `terraform apply` successfully. Immediately afterward, without editing any `.tf` files, you run `terraform apply` a second time. What happens to your infrastructure?
-8. In a CI/CD pipeline, `terraform apply` and `terraform destroy` hang waiting for you to type `yes`. Which flag bypasses this interactive prompt?
+**1. You clone a Terraform repo and immediately run `terraform plan`, but it fails with a missing provider plugin error. Which command did you forget to run first?**
+terraform init
+
+**2. You already initialized your project last week, but today you added a new `kubernetes` provider block to `main.tf`. Which command must you re-run before planning?**
+terraform init 
+
+**3. Your team's `.tf` files have inconsistent indentation. Which command automatically rewrites them into standard canonical formatting?**
+terraform fmt
+
+**4. True or False: Running `terraform fmt` checks whether your resource arguments and cloud credentials are valid.**
+False.
+
+**5. You want to preview exactly which resources will be created, changed, or deleted without making any real changes. Which command do you run?**
+terraform plan
+
+**6. Why is `terraform plan -out=tfplan` followed by `terraform apply tfplan` preferred in production over running `terraform apply` directly?**
+It saves the reviewed execution plan into a file (tfplan). Applying that saved plan ensures Terraform executes the exact changes that were reviewed and approved, rather than generating a potentially different plan.
+
+**7. You run `terraform apply` successfully. Immediately afterward, without editing any `.tf` files, you run `terraform apply` a second time. What happens to your infrastructure?**
+No infrastructure changes are made.
+Terraform detects that the actual infrastructure already matches the desired configuration and reports that there are no changes to apply. This is called idempotency.
+
+**8. In a CI/CD pipeline, `terraform apply` and `terraform destroy` hang waiting for you to type `yes`. Which flag bypasses this interactive prompt?**
+auto-approve
+
 9. How does `terraform destroy` know which real-world resources belong to your project and should be deleted?
+Terraform uses its state file (terraform.tfstate) to track the resources it manages, including their IDs and attributes. It uses this state to identify which resources should be destroyed.
+
 10. Before tearing down an environment, you want to preview the exact list of resources that will be deleted without actually deleting them yet. Which command do you run?
+terraform plan -destroy
 
 ---
 
