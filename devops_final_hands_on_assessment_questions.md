@@ -18,16 +18,39 @@
 ## Section A: Git Fundamentals (10 Marks)
 *Answer each question in one line or with the exact Git command (1 mark each).*
 
-1. Which command initializes a brand-new Git repository in your current directory?
+1. Which command initializes a brand-new Git repository in your current directory? 
+git init
+
 2. What is the difference between the **working directory** and the **staging area**?
+working directory is the local directory with active changes
+staging area is an intermediatory space that contains all the files with changes for orgnisation and review before commiting it
+
 3. Which command shows you modified, staged, and untracked files in your repo?
+git status
+
 4. Write the command to stage a single file named `app.py` and commit it with the message `"add app"`.
+git add app.py
+git commit -m "add app"
+
 5. Which command shows the line-by-line changes you made to tracked files *before* staging them?
+git diff
+
 6. How do you create a new branch named `feature-login` and switch to it in a single command?
+git switch -c feature-login/ git checkout -b feature-login
+
 7. You are on `main` and want to bring in commits from `feature-login`. Which command do you run?
+git merge feature-login
+
 8. What is the difference between `git fetch` and `git pull`?
+git fetch - reads the changes from remote repo with respect to the status of the local repo
+git pull fetches the updates in remote repo and merges with the current local repo
+
 9. Why is `git revert` safer than `git reset --hard` on a shared branch like `main`?
+git revert preserves commit history by creating a new commit with undone previous changes (changes traceable)
+git reset --hard deletes commits and rewrites history
+
 10. Which Git command helps you find the exact commit that introduced a bug by binary-searching through commit history?
+git bisect
 
 ---
 
